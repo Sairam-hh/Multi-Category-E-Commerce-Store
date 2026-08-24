@@ -66,7 +66,14 @@ section{padding:clamp(56px,7vw,110px) 0}
 .site-header.scrolled .logo-img{height:60px}
 .logo:hover .logo-img{transform:translateY(-1px) scale(1.02)}
 .logo.on-dark .logo-img{filter:drop-shadow(0 3px 10px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(201,166,107,.18))}
-.f-brand .logo-img{height:40px}
+.f-brand .logo-img{
+    height:60px;
+    width:auto;
+    display:block;
+    transition:transform .4s var(--ease);
+    filter:drop-shadow(0 3px 10px rgba(0,0,0,.5))
+           drop-shadow(0 0 14px rgba(201,166,107,.18));
+}
 .nav{display:flex;gap:34px;margin:0 auto}
 .nav a{position:relative;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--charcoal);padding:6px 0;transition:color .3s}
 .nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--champagne);transition:width .4s var(--ease)}
@@ -167,8 +174,87 @@ section{padding:clamp(56px,7vw,110px) 0}
 .f-grid a{color:#DCC9C0;font-size:.9rem;transition:color .3s,padding-left .3s}
 .f-grid a:hover{color:var(--champagne);padding-left:8px}
 .f-brand p{color:#C9B4AC;font-size:.9rem;max-width:38ch}
-.f-contact li{color:#DCC9C0;font-size:.9rem;display:flex;gap:10px;align-items:flex-start}
-.f-contact i{color:var(--champagne);margin-top:5px}
+/* ===== Contact & Social Hover Effects ===== */
+
+.f-contact li {
+    color: #DCC9C0;
+    font-size: .9rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 7px 0;
+
+    transition:
+        color .35s ease,
+        transform .35s ease;
+}
+
+.f-contact li i {
+    color: var(--champagne);
+    margin-top: 5px;
+    min-width: 18px;
+
+    transition:
+        color .35s ease,
+        transform .35s ease;
+}
+
+.f-contact li:hover {
+    color: var(--champagne);
+    transform: translateX(6px);
+}
+
+.f-contact li:hover i {
+    color: var(--champagne);
+    transform: scale(1.2);
+}
+
+
+/* ===== Social Icons ===== */
+
+.socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.socials a {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(201,166,107,.6);
+    color: var(--champagne);
+    background: transparent;
+
+    transition:
+        background .35s ease,
+        color .35s ease,
+        border-color .35s ease,
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.socials a:hover {
+    background: var(--champagne);
+    color: var(--wine);
+    border-color: var(--champagne);
+
+    transform: translateY(-6px) scale(1.05);
+
+    box-shadow:
+        0 12px 25px -12px rgba(201,166,107,.9);
+}
+
+.socials a i {
+    transition: transform .35s ease;
+}
+
+.socials a:hover i {
+    transform: scale(1.15);
+}
 .socials{display:flex;gap:10px;margin-top:18px}
 .socials a{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(201,166,107,.6);color:var(--champagne);transition:all .4s var(--ease)}
 .socials a:hover{background:var(--champagne);color:var(--wine);transform:translateY(-5px);box-shadow:0 12px 24px -14px rgba(201,166,107,.9)}
@@ -272,7 +358,7 @@ section{padding:clamp(56px,7vw,110px) 0}
 <body>
 <header class="site-header" id="hdr"><div class="wrap hdr">
 <a href="index.html" class="logo " aria-label="Stackly home">
-  <img class="logo-img" src="img/stackly-logo-wine.png" alt="Stackly" width="1058" height="438">
+  <img class="logo-img" src="img/stackly-logo-wine.webp" alt="Stackly" width="1058" height="438">
 </a>
 <nav class="nav"><a href="index.html" class="">Home</a><a href="about.html" class="">About</a><a href="shop.html" class="">Shop</a><a href="categories.html" class="active">Categories</a><a href="deals.html" class="">Deals</a><a href="contact.html" class="">Contact</a></nav>
 <div class="hdr-cta">
@@ -292,7 +378,7 @@ section{padding:clamp(56px,7vw,110px) 0}
 <aside class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer-top">
     <a href="index.html" class="logo on-dark" aria-label="Stackly home">
-  <img class="logo-img" src="img/stackly-logo-champagne.png" alt="Stackly" width="1058" height="438">
+  <img class="logo-img" src="img/stackly-logo-champagne.webp" alt="Stackly" width="1058" height="438">
 </a>
 <button class="burger" id="closeBtn" aria-label="Close menu" style="display:inline-flex;color:var(--champagne);border-color:rgba(201,166,107,.6)"><i class="fa-solid fa-xmark"></i></button></div>
   <a class="mlink " href="index.html">Home</a><a href="about.html" class="">About</a><a class="mlink " href="shop.html">Shop</a><a class="mlink active" href="categories.html">Categories</a><a class="mlink " href="deals.html">Deals</a><a class="mlink " href="contact.html">Contact</a>
@@ -336,12 +422,12 @@ section{padding:clamp(56px,7vw,110px) 0}
 </div></div>
 <div class="wrap f-grid">
   <div class="f-brand"><a href="index.html" class="logo on-dark" aria-label="Stackly home">
-  <img class="logo-img" src="img/stackly-logo-champagne.png" alt="Stackly" width="1058" height="438">
+  <img class="logo-img" src="img/stackly-logo-champagne.webp" alt="Stackly" width="1058" height="438">
 </a><p style="margin-top:18px">A curated marketplace bringing fashion, technology, lifestyle, beauty and everyday essentials together in one premium shopping destination A curated marketplace bringing fashion, technology, lifestyle, beauty and everyday essentials together in one premium shopping destination.</p></div>
 
   <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="shop.html">shop</a></li><li><a href="categories.html">Categories</a></li><li><a href="deals.html">Deals</a></li><li><a href="contact.html">Contact</a></li></ul></div>
   
-  <div><h4>Customer Service</h4><ul><li><a href="404.html">Help Center</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="404.html">Shipping Information</a></li><li><a href="404.html">Returns &amp; Refunds</a></li><li><a href="404.html">Order Tracking</a></li><li><a href="404.html">FAQs</a></li></ul></div>
+  <div><h4>Customer Service</h4><ul><li><a href="404.html">Help Center</a></li><li><a href="404.html">Customization</a></li><li><a href="404.html">Shipping Information</a></li><li><a href="404.html">Returns &amp; Refunds</a></li><li><a href="404.html">Order Tracking</a></li><li><a href="404.html">FAQs</a></li></ul></div>
   <div><h4>Contact &amp; Social</h4><ul class="f-contact">
     <li><i class="fa-solid fa-envelope"></i><span>care@stacklymulticategorystore.com</span></li>
     <li><i class="fa-solid fa-phone"></i><span>+91 98200 44120</span></li>
