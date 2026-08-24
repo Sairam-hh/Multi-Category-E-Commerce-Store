@@ -48,6 +48,24 @@ section{padding:clamp(56px,7vw,110px) 0}
 .sec-dark .btn-ghost:hover,.sec-char .btn-ghost:hover{color:var(--wine)}
 .btn-gold{background:var(--champagne);color:var(--wine);border-color:var(--champagne)}
 .btn-gold:hover{background:transparent;color:var(--champagne);transform:translateY(-3px)}
+
+.cart-btn{
+  position:relative;width:44px;height:44px;display:inline-flex;align-items:center;
+  justify-content:center;border:1px solid var(--champagne);background:transparent;
+  color:var(--wine);font-size:1rem;cursor:pointer;transition:all .35s var(--ease);flex:0 0 auto
+}
+.cart-btn:hover{background:var(--wine);color:var(--champagne);transform:translateY(-2px);box-shadow:0 10px 24px -16px rgba(53,19,31,.7)}
+.cart-count{
+  position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;
+  display:grid;place-items:center;border-radius:50%;background:var(--burgundy);
+  color:var(--ivory);border:2px solid var(--ivory);font-size:.58rem;line-height:1;font-weight:600
+}
+.mobile-cart{display:none}
+@media(max-width:992px){
+  .mobile-cart{display:inline-flex;margin-left:auto}
+  .mobile-cart + .burger{margin-left:0}
+}
+
 /* header */
 .site-header{position:fixed;top:0;left:0;right:0;z-index:9999;width:100%;box-sizing:border-box;background:rgba(247,241,232,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(169,133,79,.28);transition:all .35s var(--ease)}
 .site-header.scrolled{background:rgba(247,241,232,.97);box-shadow:0 10px 30px -22px rgba(36,32,36,.9)}
@@ -62,6 +80,18 @@ section{padding:clamp(56px,7vw,110px) 0}
 .logo-text strong{font-family:var(--head);font-size:1.02rem;letter-spacing:.14em;font-weight:700}
 .logo-text em{font-style:normal;font-size:.53rem;letter-spacing:.3em;color:var(--gold)}
 .logo.on-dark{color:var(--ivory)}.logo.on-dark .logo-mark{color:var(--champagne)}.logo.on-dark .logo-text em{color:var(--champagne)}
+.logo-img{height:80px;width:auto;display:block;transition:height .35s var(--ease),transform .4s var(--ease);filter:drop-shadow(0 3px 8px rgba(53,19,31,.45)) drop-shadow(0 0 1px rgba(53,19,31,.3))}.logo{display:flex;align-items:center;gap:12px;color:var(--wine);flex:0 0 auto}
+.logo-mark{width:34px;height:34px;color:var(--burgundy);transition:transform .5s var(--ease),color .3s}
+.logo:hover .logo-mark{transform:rotate(-6deg) scale(1.06);color:var(--gold)}
+.logo-text{display:flex;flex-direction:column;line-height:1.05}
+.logo-text strong{font-family:var(--head);font-size:1.02rem;letter-spacing:.14em;font-weight:700}
+.logo-text em{font-style:normal;font-size:.53rem;letter-spacing:.3em;color:var(--gold)}
+.logo.on-dark{color:var(--ivory)}.logo.on-dark .logo-mark{color:var(--champagne)}.logo.on-dark .logo-text em{color:var(--champagne)}
+.logo-img{height:80px;width:auto;display:block;transition:height .35s var(--ease),transform .4s var(--ease);filter:drop-shadow(0 3px 8px rgba(53,19,31,.45)) drop-shadow(0 0 1px rgba(53,19,31,.3))}
+.site-header.scrolled .logo-img{height:60px}
+.logo:hover .logo-img{transform:translateY(-1px) scale(1.02)}
+.logo.on-dark .logo-img{filter:drop-shadow(0 3px 10px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(201,166,107,.18))}
+.f-brand .logo-img{height:40px}
 .nav{display:flex;gap:34px;margin:0 auto}
 .nav a{position:relative;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--charcoal);padding:6px 0;transition:color .3s}
 .nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--champagne);transition:width .4s var(--ease)}
@@ -136,9 +166,27 @@ section{padding:clamp(56px,7vw,110px) 0}
 .nl .btn{border-color:var(--champagne)}
 .f-msg{width:100%;font-size:.78rem;margin-top:10px;min-height:20px}
 .f-msg.err{color:#F0A9B4}.f-msg.ok{color:var(--champagne)}
-.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:36px;padding:66px 0}
-@media(max-width:992px){.f-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:576px){.f-grid{grid-template-columns:1fr}}
+.f-grid{
+    display:grid;
+    grid-template-columns: 1.35fr 1fr 1fr 1.35fr;
+    gap:50px;
+    padding:66px 0 66px 35px;
+    width:100%;
+    align-items:start;
+}
+@media(max-width:992px){
+    .f-grid{
+        grid-template-columns:1fr 1fr;
+        padding-left:20px;
+    }
+}
+
+@media(max-width:576px){
+    .f-grid{
+        grid-template-columns:1fr;
+        padding-left:10px;
+    }
+}
 .f-grid h4{font-family:var(--body);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--champagne);margin-bottom:18px}
 .f-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
 .f-grid a{color:#DCC9C0;font-size:.9rem;transition:color .3s,padding-left .3s}
@@ -176,23 +224,33 @@ section{padding:clamp(56px,7vw,110px) 0}
 </head>
 <body>
 <header class="site-header" id="hdr"><div class="wrap hdr">
-<a href="index.html" class="logo " aria-label="Multi-Category E-Commerce Store home">
-  <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34V14l12 13 12-13v20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/></svg>
-  <span class="logo-text"><strong>MULTI&#8209;CATEGORY</strong><em>E&#8209;COMMERCE STORE</em></span>
+<a href="index.html" class="logo " aria-label="Stackly home">
+  <img class="logo-img" src="img/stackly-logo-wine.png" alt="Stackly" width="1058" height="438">
 </a>
-<nav class="nav"><a href="index.html" class="">Home</a><a href="shop.html" class="active">Shop</a><a href="categories.html" class="">Categories</a><a href="deals.html" class="">Deals</a><a href="contact.html" class="">Contact</a></nav>
-<div class="hdr-cta"><a href="login.html" class="btn btn-primary">Login</a></div>
+<nav class="nav"><a href="index.html" class="">Home</a><a href="about.html" class="">About</a><a href="shop.html" class="active">Shop</a><a href="categories.html" class="">Categories</a><a href="deals.html" class="">Deals</a><a href="contact.html" class="">Contact</a></nav>
+<div class="hdr-cta">
+  <a href="404.html" class="cart-btn" aria-label="View shopping cart" title="Cart">
+    <i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cartCountDesktop">0</span>
+  </a>
+  <a href="login.html" class="btn btn-primary">Login</a>
+</div>
+<a href="404.html" class="cart-btn mobile-cart" aria-label="View shopping cart" title="Cart">
+  <i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cartCountMobile">0</span>
+</a>
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
 </div></header>
 <div class="hdr-spacer"></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer-top"><a href="index.html" class="logo on-dark" aria-label="Multi-Category E-Commerce Store home">
-  <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34V14l12 13 12-13v20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/></svg>
-  <span class="logo-text"><strong>MULTI&#8209;CATEGORY</strong><em>E&#8209;COMMERCE STORE</em></span>
-</a><button class="burger" id="closeBtn" aria-label="Close menu" style="display:inline-flex;color:var(--champagne);border-color:rgba(201,166,107,.6)"><i class="fa-solid fa-xmark"></i></button></div>
-  <a class="mlink " href="index.html">Home</a><a class="mlink active" href="shop.html">Shop</a><a class="mlink " href="categories.html">Categories</a><a class="mlink " href="deals.html">Deals</a><a class="mlink " href="contact.html">Contact</a>
-  <div class="mcta"><a href="login.html" class="btn btn-gold">Login</a></div>
+  <div class="drawer-top">
+    <a href="index.html" class="logo on-dark" aria-label="Stackly home">
+  <img class="logo-img" src="img/stackly-logo-champagne.png" alt="Stackly" width="1058" height="438">
+</a>
+<button class="burger" id="closeBtn" aria-label="Close menu" style="display:inline-flex;color:var(--champagne);border-color:rgba(201,166,107,.6)"><i class="fa-solid fa-xmark"></i></button></div>
+  <a class="mlink " href="index.html">Home</a><a href="about.html" class="">About</a><a class="mlink active" href="shop.html">Shop</a><a class="mlink " href="categories.html">Categories</a><a class="mlink " href="deals.html">Deals</a><a class="mlink " href="contact.html">Contact</a>
+  <div class="mcta">
+  <a href="login.html" class="btn btn-gold">Login</a>
+</div>
 </aside>
 <main>
 <section class="page-hero"><div class="wrap">
@@ -211,62 +269,62 @@ section{padding:clamp(56px,7vw,110px) 0}
 <img src="img/fashion.webp" alt="Silk Wrap Midi Dress — premium fashion product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Fashion</span><h3 class="p-name">Silk Wrap Midi Dress</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>4.8</span></div>
 <div class="price"><b>&#8377;6,480</b><s>&#8377;10,800</s><i>40% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article><article class="p-card rv" data-cat="Electronics" data-price="12999" data-name="studio wireless headphones" data-rating="4.7">
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article><article class="p-card rv" data-cat="Electronics" data-price="12999" data-name="studio wireless headphones" data-rating="4.7">
 <div class="p-media"><span class="p-badge">Best Seller</span><button class="wish" data-wish aria-label="Add Studio Wireless Headphones to wishlist"><i class="fa-regular fa-heart"></i></button>
 <img src="img/electronics.webp" alt="Studio Wireless Headphones — premium electronics product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Electronics</span><h3 class="p-name">Studio Wireless Headphones</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>4.7</span></div>
 <div class="price"><b>&#8377;12,999</b><s>&#8377;18,999</s><i>32% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article><article class="p-card rv" data-cat="Beauty" data-price="3450" data-name="radiance serum ritual set" data-rating="4.9">
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article><article class="p-card rv" data-cat="Beauty" data-price="3450" data-name="radiance serum ritual set" data-rating="4.9">
 <div class="p-media"><span class="p-badge">Trending</span><button class="wish" data-wish aria-label="Add Radiance Serum Ritual Set to wishlist"><i class="fa-regular fa-heart"></i></button>
 <img src="img/beauty.webp" alt="Radiance Serum Ritual Set — premium beauty product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Beauty</span><h3 class="p-name">Radiance Serum Ritual Set</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>4.9</span></div>
 <div class="price"><b>&#8377;3,450</b><s>&#8377;4,900</s><i>30% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article><article class="p-card rv" data-cat="Home & Living" data-price="2790" data-name="ceramic vase trio" data-rating="4.6">
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article><article class="p-card rv" data-cat="Home & Living" data-price="2790" data-name="ceramic vase trio" data-rating="4.6">
 <div class="p-media"><span class="p-badge">New</span><button class="wish" data-wish aria-label="Add Ceramic Vase Trio to wishlist"><i class="fa-regular fa-heart"></i></button>
 <img src="img/home.webp" alt="Ceramic Vase Trio — premium home & living product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Home & Living</span><h3 class="p-name">Ceramic Vase Trio</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>4.6</span></div>
 <div class="price"><b>&#8377;2,790</b><s>&#8377;3,900</s><i>28% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article><article class="p-card rv" data-cat="Sports" data-price="5990" data-name="performance running sneakers" data-rating="4.5">
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article><article class="p-card rv" data-cat="Sports" data-price="5990" data-name="performance running sneakers" data-rating="4.5">
 <div class="p-media"><span class="p-badge">Deal</span><button class="wish" data-wish aria-label="Add Performance Running Sneakers to wishlist"><i class="fa-regular fa-heart"></i></button>
 <img src="img/sports.webp" alt="Performance Running Sneakers — premium sports product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Sports</span><h3 class="p-name">Performance Running Sneakers</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>4.5</span></div>
 <div class="price"><b>&#8377;5,990</b><s>&#8377;8,500</s><i>30% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article><article class="p-card rv" data-cat="Accessories" data-price="9250" data-name="gold tone chrono watch" data-rating="4.8">
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article><article class="p-card rv" data-cat="Accessories" data-price="9250" data-name="gold tone chrono watch" data-rating="4.8">
 <div class="p-media"><span class="p-badge">Luxury</span><button class="wish" data-wish aria-label="Add Gold Tone Chrono Watch to wishlist"><i class="fa-regular fa-heart"></i></button>
 <img src="img/accessories.webp" alt="Gold Tone Chrono Watch — premium accessories product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Accessories</span><h3 class="p-name">Gold Tone Chrono Watch</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>4.8</span></div>
 <div class="price"><b>&#8377;9,250</b><s>&#8377;14,500</s><i>36% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article><article class="p-card rv" data-cat="Fashion" data-price="14200" data-name="sequin evening gown" data-rating="4.7">
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article><article class="p-card rv" data-cat="Fashion" data-price="14200" data-name="sequin evening gown" data-rating="4.7">
 <div class="p-media"><span class="p-badge">Trending</span><button class="wish" data-wish aria-label="Add Sequin Evening Gown to wishlist"><i class="fa-regular fa-heart"></i></button>
 <img src="img/fashion.webp" alt="Sequin Evening Gown — premium fashion product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Fashion</span><h3 class="p-name">Sequin Evening Gown</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>4.7</span></div>
 <div class="price"><b>&#8377;14,200</b><s>&#8377;19,800</s><i>28% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article><article class="p-card rv" data-cat="Electronics" data-price="4499" data-name="smart fitness tracker" data-rating="4.4">
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article><article class="p-card rv" data-cat="Electronics" data-price="4499" data-name="smart fitness tracker" data-rating="4.4">
 <div class="p-media"><span class="p-badge">Deal</span><button class="wish" data-wish aria-label="Add Smart Fitness Tracker to wishlist"><i class="fa-regular fa-heart"></i></button>
 <img src="img/electronics.webp" alt="Smart Fitness Tracker — premium electronics product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Electronics</span><h3 class="p-name">Smart Fitness Tracker</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>4.4</span></div>
 <div class="price"><b>&#8377;4,499</b><s>&#8377;6,999</s><i>36% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article><article class="p-card rv" data-cat="Beauty" data-price="5600" data-name="amber eau de parfum" data-rating="4.9">
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article><article class="p-card rv" data-cat="Beauty" data-price="5600" data-name="amber eau de parfum" data-rating="4.9">
 <div class="p-media"><span class="p-badge">Best Seller</span><button class="wish" data-wish aria-label="Add Amber Eau de Parfum to wishlist"><i class="fa-regular fa-heart"></i></button>
 <img src="img/beauty.webp" alt="Amber Eau de Parfum — premium beauty product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Beauty</span><h3 class="p-name">Amber Eau de Parfum</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>4.9</span></div>
 <div class="price"><b>&#8377;5,600</b><s>&#8377;7,400</s><i>24% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article><article class="p-card rv" data-cat="Home & Living" data-price="1990" data-name="linen throw blanket" data-rating="4.3">
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article><article class="p-card rv" data-cat="Home & Living" data-price="1990" data-name="linen throw blanket" data-rating="4.3">
 <div class="p-media"><span class="p-badge">New</span><button class="wish" data-wish aria-label="Add Linen Throw Blanket to wishlist"><i class="fa-regular fa-heart"></i></button>
 <img src="img/home.webp" alt="Linen Throw Blanket — premium home & living product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Home & Living</span><h3 class="p-name">Linen Throw Blanket</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>4.3</span></div>
 <div class="price"><b>&#8377;1,990</b><s>&#8377;2,900</s><i>31% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article><article class="p-card rv" data-cat="Accessories" data-price="2450" data-name="leather bifold wallet" data-rating="4.6">
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article><article class="p-card rv" data-cat="Accessories" data-price="2450" data-name="leather bifold wallet" data-rating="4.6">
 <div class="p-media"><span class="p-badge">Deal</span><button class="wish" data-wish aria-label="Add Leather Bifold Wallet to wishlist"><i class="fa-regular fa-heart"></i></button>
 <img src="img/accessories.webp" alt="Leather Bifold Wallet — premium accessories product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Accessories</span><h3 class="p-name">Leather Bifold Wallet</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>4.6</span></div>
 <div class="price"><b>&#8377;2,450</b><s>&#8377;3,600</s><i>32% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article><article class="p-card rv" data-cat="Sports" data-price="7800" data-name="training weight set" data-rating="4.2">
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article><article class="p-card rv" data-cat="Sports" data-price="7800" data-name="training weight set" data-rating="4.2">
 <div class="p-media"><span class="p-badge">Clearance</span><button class="wish" data-wish aria-label="Add Training Weight Set to wishlist"><i class="fa-regular fa-heart"></i></button>
 <img src="img/sports.webp" alt="Training Weight Set — premium sports product" loading="lazy" width="600" height="500"></div>
 <div class="p-body"><span class="p-cat">Sports</span><h3 class="p-name">Training Weight Set</h3><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>4.2</span></div>
 <div class="price"><b>&#8377;7,800</b><s>&#8377;10,900</s><i>28% OFF</i></div>
-<button class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button></div></article></div>
+<a href="404.html" class="btn btn-primary" data-cart><i class="fa-solid fa-bag-shopping"></i> Add to Cart</a></div></article></div>
   <div class="empty" id="empty" style="display:none"><i class="fa-solid fa-magnifying-glass"></i> No products match your filters.</div>
 </div></section></main>
 <footer class="site-footer">
@@ -279,25 +337,26 @@ section{padding:clamp(56px,7vw,110px) 0}
   </form>
 </div></div>
 <div class="wrap f-grid">
-  <div class="f-brand"><a href="index.html" class="logo on-dark" aria-label="Multi-Category E-Commerce Store home">
-  <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34V14l12 13 12-13v20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/></svg>
-  <span class="logo-text"><strong>MULTI&#8209;CATEGORY</strong><em>E&#8209;COMMERCE STORE</em></span>
-</a><p style="margin-top:18px">A curated marketplace bringing fashion, technology, lifestyle, beauty and everyday essentials together in one premium shopping destination.</p></div>
-  <div><h4>Shop</h4><ul><li><a href="shop.html">All Products</a></li><li><a href="shop.html">New Arrivals</a></li><li><a href="shop.html">Best Sellers</a></li><li><a href="shop.html">Trending</a></li><li><a href="deals.html">Deals</a></li><li><a href="categories.html">Categories</a></li></ul></div>
-  <div><h4>Customer Service</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="contact.html">Shipping Information</a></li><li><a href="contact.html">Returns &amp; Refunds</a></li><li><a href="customer-dashboard.html">Order Tracking</a></li><li><a href="contact.html">FAQs</a></li></ul></div>
-  <div><h4>Company</h4><ul><li><a href="contact.html">About Us</a></li><li><a href="contact.html">Our Story</a></li><li><a href="contact.html">Careers</a></li><li><a href="contact.html">Privacy Policy</a></li><li><a href="contact.html">Terms &amp; Conditions</a></li><li><a href="contact.html">Cookie Policy</a></li></ul></div>
+  <div class="f-brand"><a href="index.html" class="logo on-dark" aria-label="Stackly home">
+  <img class="logo-img" src="img/stackly-logo-champagne.png" alt="Stackly" width="1058" height="438">
+</a><p style="margin-top:18px">A curated marketplace bringing fashion, technology, lifestyle, beauty and everyday essentials together in one premium shopping destination A curated marketplace bringing fashion, technology, lifestyle, beauty and everyday essentials together in one premium shopping destination.</p></div>
+
+  <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="shop.html">shop</a></li><li><a href="categories.html">Categories</a></li><li><a href="deals.html">Deals</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  
+  <div><h4>Customer Service</h4><ul><li><a href="404.html">Help Center</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="404.html">Shipping Information</a></li><li><a href="404.html">Returns &amp; Refunds</a></li><li><a href="404.html">Order Tracking</a></li><li><a href="404.html">FAQs</a></li></ul></div>
   <div><h4>Contact &amp; Social</h4><ul class="f-contact">
-    <li><i class="fa-solid fa-envelope"></i><span>care@multicategorystore.com</span></li>
+    <li><i class="fa-solid fa-envelope"></i><span>care@stacklymulticategorystore.com</span></li>
     <li><i class="fa-solid fa-phone"></i><span>+91 98200 44120</span></li>
     <li><i class="fa-solid fa-location-dot"></i><span>14 Heritage Row, Bandra West, Mumbai 400050</span></li></ul>
     <div class="socials">
-      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-    </div></div>
+      <a href="404.html" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="404.html" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="404.html" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="404.html" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </div>
 </div>
-<div class="wrap"><div class="f-bottom"><span>&copy; 2026 Multi-Category E-Commerce Store. All Rights Reserved.</span><nav><a href="contact.html">Privacy</a><a href="contact.html">Terms</a><a href="contact.html">Cookies</a></nav></div></div>
+<div class="wrap"><div class="f-bottom"><span>&copy; 2026 Stackly Multi-Category E-Commerce Store. All Rights Reserved.</span><nav><a href="404.html">Privacy</a><a href="404.html">Terms</a><a href="404.html">Cookies</a></nav></div></div>
 </footer>
 <script>
 (function(){
@@ -325,9 +384,11 @@ section{padding:clamp(56px,7vw,110px) 0}
   });
 
   document.querySelectorAll('[data-wish]').forEach(function(w){w.addEventListener('click',function(){w.classList.toggle('on')})});
+  
+
   document.querySelectorAll('[data-cart]').forEach(function(btn){btn.addEventListener('click',function(){
-    var t=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i> Added';setTimeout(function(){btn.innerHTML=t},1400);
-    var n=parseInt(localStorage.getItem('cartCount')||'0',10)+1;localStorage.setItem('cartCount',String(n));
+    // var t=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i> Added';setTimeout(function(){btn.innerHTML=t},1400);
+    var n=parseInt(localStorage.getItem('cartCount')||'0',10)+1;localStorage.setItem('cartCount',String(n));updateCartCount();
   })});
 })();
 

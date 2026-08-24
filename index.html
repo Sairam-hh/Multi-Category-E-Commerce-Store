@@ -61,6 +61,11 @@ section{padding:clamp(56px,7vw,110px) 0}
 .logo-text strong{font-family:var(--head);font-size:1.02rem;letter-spacing:.14em;font-weight:700}
 .logo-text em{font-style:normal;font-size:.53rem;letter-spacing:.3em;color:var(--gold)}
 .logo.on-dark{color:var(--ivory)}.logo.on-dark .logo-mark{color:var(--champagne)}.logo.on-dark .logo-text em{color:var(--champagne)}
+.logo-img{height:80px;width:auto;display:block;transition:height .35s var(--ease),transform .4s var(--ease);filter:drop-shadow(0 3px 8px rgba(53,19,31,.45)) drop-shadow(0 0 1px rgba(53,19,31,.3))}
+.site-header.scrolled .logo-img{height:60px}
+.logo:hover .logo-img{transform:translateY(-1px) scale(1.02)}
+.logo.on-dark .logo-img{filter:drop-shadow(0 3px 10px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(201,166,107,.18))}
+.f-brand .logo-img{height:40px}
 .nav{display:flex;gap:34px;margin:0 auto}
 .nav a{position:relative;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--charcoal);padding:6px 0;transition:color .3s}
 .nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--champagne);transition:width .4s var(--ease)}
@@ -80,6 +85,7 @@ section{padding:clamp(56px,7vw,110px) 0}
 .scrim{position:fixed;inset:0;background:rgba(36,32,36,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:9998}
 .scrim.open{opacity:1;pointer-events:auto}
 @media(max-width:992px){.nav,.hdr-cta{display:none}.burger{display:inline-flex;align-items:center;justify-content:center;margin-left:auto}}
+@media(max-width:576px){.logo-img{height:36px}.site-header.scrolled .logo-img{height:32px}}
 /* cards / grid */
 .grid{display:grid;gap:24px}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
@@ -135,9 +141,27 @@ section{padding:clamp(56px,7vw,110px) 0}
 .nl .btn{border-color:var(--champagne)}
 .f-msg{width:100%;font-size:.78rem;margin-top:10px;min-height:20px}
 .f-msg.err{color:#F0A9B4}.f-msg.ok{color:var(--champagne)}
-.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:36px;padding:66px 0}
-@media(max-width:992px){.f-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:576px){.f-grid{grid-template-columns:1fr}}
+.f-grid{
+    display:grid;
+    grid-template-columns: 1.35fr 1fr 1fr 1.35fr;
+    gap:50px;
+    padding:66px 0 66px 35px;
+    width:100%;
+    align-items:start;
+}
+@media(max-width:992px){
+    .f-grid{
+        grid-template-columns:1fr 1fr;
+        padding-left:20px;
+    }
+}
+
+@media(max-width:576px){
+    .f-grid{
+        grid-template-columns:1fr;
+        padding-left:10px;
+    }
+}
 .f-grid h4{font-family:var(--body);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--champagne);margin-bottom:18px}
 .f-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
 .f-grid a{color:#DCC9C0;font-size:.9rem;transition:color .3s,padding-left .3s}
@@ -204,32 +228,35 @@ section{padding:clamp(56px,7vw,110px) 0}
 .snav{display:flex;gap:10px;justify-content:center;margin-top:16px}
 .snav button{width:44px;height:44px;border:1px solid var(--champagne);background:transparent;color:var(--burgundy);cursor:pointer;transition:all .35s}
 .snav button:hover{background:var(--burgundy);color:var(--champagne)}
+
+.cart-btn{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--champagne);background:transparent;color:var(--wine);font-size:1rem;cursor:pointer;transition:all .35s var(--ease);flex:0 0 auto;text-decoration:none}.cart-btn:hover{background:var(--wine);color:var(--champagne);transform:translateY(-2px);box-shadow:0 10px 24px -16px rgba(53,19,31,.7)}.cart-count{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:50%;background:var(--burgundy);color:var(--ivory);border:2px solid var(--ivory);font-size:.58rem;line-height:1;font-weight:600}.mobile-cart{display:none}
+@media(max-width:992px){.mobile-cart{display:inline-flex;margin-left:auto;margin-right:10px}.mobile-cart + .burger{margin-left:0}}
 </style>
 </head>
 <body>
 <header class="site-header" id="hdr"><div class="wrap hdr">
-<a href="index.html" class="logo " aria-label="Multi-Category E-Commerce Store home">
-  <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34V14l12 13 12-13v20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/></svg>
-  <span class="logo-text"><strong>MULTI&#8209;CATEGORY</strong><em>E&#8209;COMMERCE STORE</em></span>
+<a href="index.html" class="logo " aria-label="Stackly home">
+  <img class="logo-img" src="img/stackly-logo-wine.png" alt="Stackly" width="1058" height="438">
 </a>
-<nav class="nav"><a href="index.html" class="active">Home</a><a href="shop.html" class="">Shop</a><a href="categories.html" class="">Categories</a><a href="deals.html" class="">Deals</a><a href="contact.html" class="">Contact</a></nav>
-<div class="hdr-cta"><a href="login.html" class="btn btn-primary">Login</a></div>
-<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+<nav class="nav"><a href="index.html" class="active">Home</a><a href="about.html" class="">About</a><a href="shop.html" class="">Shop</a><a href="categories.html" class="">Categories</a><a href="deals.html" class="">Deals</a><a href="contact.html" class="">Contact</a></nav>
+<div class="hdr-cta"><a href="404.html" class="cart-btn" aria-label="View shopping cart" title="Cart"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cartCountDesktop">0</span></a><a href="login.html" class="btn btn-primary">Login</a></div>
+<a href="cart.html" class="cart-btn mobile-cart" aria-label="View shopping cart" title="Cart"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cartCountMobile">0</span></a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
 </div></header>
 <div class="hdr-spacer"></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer-top"><a href="index.html" class="logo on-dark" aria-label="Multi-Category E-Commerce Store home">
-  <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34V14l12 13 12-13v20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/></svg>
-  <span class="logo-text"><strong>MULTI&#8209;CATEGORY</strong><em>E&#8209;COMMERCE STORE</em></span>
-</a><button class="burger" id="closeBtn" aria-label="Close menu" style="display:inline-flex;color:var(--champagne);border-color:rgba(201,166,107,.6)"><i class="fa-solid fa-xmark"></i></button></div>
-  <a class="mlink active" href="index.html">Home</a><a class="mlink " href="shop.html">Shop</a><a class="mlink " href="categories.html">Categories</a><a class="mlink " href="deals.html">Deals</a><a class="mlink " href="contact.html">Contact</a>
+  <div class="drawer-top">
+    <a href="index.html" class="logo on-dark" aria-label="Stackly home">
+  <img class="logo-img" src="img/stackly-logo-champagne.png" alt="Stackly" width="1058" height="438">
+</a>
+<button class="burger" id="closeBtn" aria-label="Close menu" style="display:inline-flex;color:var(--champagne);border-color:rgba(201,166,107,.6)"><i class="fa-solid fa-xmark"></i></button></div>
+  <a class="mlink active" href="index.html">Home</a><a href="about.html" class="">About</a><a class="mlink " href="shop.html">Shop</a><a class="mlink " href="categories.html">Categories</a><a class="mlink " href="deals.html">Deals</a><a class="mlink " href="contact.html">Contact</a>
   <div class="mcta"><a href="login.html" class="btn btn-gold">Login</a></div>
 </aside>
 
 <main>
 <section class="hero"><div class="wrap hero-in">
-  <div class="rv"><span class="eyebrow">Premium Marketplace &middot; Est. 2026</span>
+  <div class="rv hero-copy"><span class="eyebrow">Premium Marketplace &middot; Est. 2026</span>
     <h1>One Marketplace.<br><em>Every Category.</em></h1>
     <p class="lede" style="color:#DCC9C0">Discover premium fashion, electronics, beauty, home essentials, accessories and lifestyle products in one sophisticated shopping destination.</p>
     <div class="hero-actions"><a href="404.html" class="btn btn-gold">Explore Shop</a><a href="404.html" class="btn btn-ghost">View Deals</a></div>
@@ -253,7 +280,7 @@ section{padding:clamp(56px,7vw,110px) 0}
 <section><div class="wrap">
   <span class="eyebrow rv">Curated Departments</span><h2 class="rv">Shop by Category</h2>
   <p class="lede rv" style="margin-bottom:40px">Six flagship departments, each merchandised by our in-house buyers.</p>
-  <div class="grid g3"><a  class="tile rv"><img src="img/fashion.webp" alt="Fashion category — Editorial silhouettes, seasonal drops and timeless staples." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Fashion</h3></div></a><a  class="tile rv"><img src="img/electronics.webp" alt="Electronics category — Audio, wearables and smart devices from verified brands." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Electronics</h3></div></a><a  class="tile rv"><img src="img/beauty.webp" alt="Beauty category — Skincare rituals, fragrance and clean cosmetics." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Beauty</h3></div></a><a  class="tile rv"><img src="img/home.webp" alt="Home & Living category — Ceramics, textiles and quiet luxury for every room." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Home & Living</h3></div></a><a  class="tile rv"><img src="img/sports.webp" alt="Sports category — Performance footwear, training gear and athleisure." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Sports</h3></div></a><a  class="tile rv"><img src="img/accessories.webp" alt="Accessories category — Watches, leather goods, eyewear and fine details." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Accessories</h3></div></a></div>
+  <div class="grid g3"><a href="shop.html" class="tile rv"><img src="img/fashion.webp" alt="Fashion category — Editorial silhouettes, seasonal drops and timeless staples." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Fashion</h3></div></a><a href="shop.html" class="tile rv"><img src="img/electronics.webp" alt="Electronics category — Audio, wearables and smart devices from verified brands." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Electronics</h3></div></a><a href="shop.html" class="tile rv"><img src="img/beauty.webp" alt="Beauty category — Skincare rituals, fragrance and clean cosmetics." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Beauty</h3></div></a><a href="shop.html" class="tile rv"><img src="img/home.webp" alt="Home & Living category — Ceramics, textiles and quiet luxury for every room." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Home & Living</h3></div></a><a href="shop.html" class="tile rv"><img src="img/sports.webp" alt="Sports category — Performance footwear, training gear and athleisure." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Sports</h3></div></a><a href="shop.html" class="tile rv"><img src="img/accessories.webp" alt="Accessories category — Watches, leather goods, eyewear and fine details." loading="lazy" width="800" height="640"><div class="ov"><small>Explore</small><h3>Accessories</h3></div></a></div>
 </div></section>
 
 <section class="sec-sand"><div class="wrap">
@@ -357,15 +384,15 @@ section{padding:clamp(56px,7vw,110px) 0}
   </form>
 </div></div>
 <div class="wrap f-grid">
-  <div class="f-brand"><a href="index.html" class="logo on-dark" aria-label="Multi-Category E-Commerce Store home">
-  <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34V14l12 13 12-13v20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/></svg>
-  <span class="logo-text"><strong>MULTI&#8209;CATEGORY</strong><em>E&#8209;COMMERCE STORE</em></span>
-</a><p style="margin-top:18px">A curated marketplace bringing fashion, technology, lifestyle, beauty and everyday essentials together in one premium shopping destination.</p></div>
-  <div><h4>Shop</h4><ul><li><a href="shop.html">All Products</a></li><li><a href="shop.html">New Arrivals</a></li><li><a href="shop.html">Best Sellers</a></li><li><a href="shop.html">Trending</a></li><li><a href="deals.html">Deals</a></li><li><a href="categories.html">Categories</a></li></ul></div>
-  <div><h4>Customer Service</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="contact.html">Shipping Information</a></li><li><a href="contact.html">Returns &amp; Refunds</a></li><li><a href="customer-dashboard.html">Order Tracking</a></li><li><a href="contact.html">FAQs</a></li></ul></div>
-  <div><h4>Company</h4><ul><li><a href="contact.html">About Us</a></li><li><a href="contact.html">Our Story</a></li><li><a href="contact.html">Careers</a></li><li><a href="contact.html">Privacy Policy</a></li><li><a href="contact.html">Terms &amp; Conditions</a></li><li><a href="contact.html">Cookie Policy</a></li></ul></div>
+  <div class="f-brand"><a href="index.html" class="logo on-dark" aria-label="Stackly home">
+  <img class="logo-img" src="img/stackly-logo-champagne.png" alt="Stackly" width="1058" height="438">
+</a><p style="margin-top:18px">A curated marketplace bringing fashion, technology, lifestyle, beauty and everyday essentials together in one premium shopping destination A curated marketplace bringing fashion, technology, lifestyle, beauty and everyday essentials together in one premium shopping destination.</p></div>
+
+  <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="shop.html">shop</a></li><li><a href="categories.html">Categories</a></li><li><a href="deals.html">Deals</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  
+  <div><h4>Customer Service</h4><ul><li><a href="404.html">Help Center</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="404.html">Shipping Information</a></li><li><a href="404.html">Returns &amp; Refunds</a></li><li><a href="404.html">Order Tracking</a></li><li><a href="404.html">FAQs</a></li></ul></div>
   <div><h4>Contact &amp; Social</h4><ul class="f-contact">
-    <li><i class="fa-solid fa-envelope"></i><span>care@multicategorystore.com</span></li>
+    <li><i class="fa-solid fa-envelope"></i><span>care@stacklymulticategorystore.com</span></li>
     <li><i class="fa-solid fa-phone"></i><span>+91 98200 44120</span></li>
     <li><i class="fa-solid fa-location-dot"></i><span>14 Heritage Row, Bandra West, Mumbai 400050</span></li></ul>
     <div class="socials">
@@ -373,9 +400,10 @@ section{padding:clamp(56px,7vw,110px) 0}
       <a href="404.html" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
       <a href="404.html" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
       <a href="404.html" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-    </div></div>
+    </div>
+  </div>
 </div>
-<div class="wrap"><div class="f-bottom"><span>&copy; 2026 Multi-Category E-Commerce Store. All Rights Reserved.</span><nav><a href="contact.html">Privacy</a><a href="contact.html">Terms</a><a href="contact.html">Cookies</a></nav></div></div>
+<div class="wrap"><div class="f-bottom"><span>&copy; 2026 Stackly Multi-Category E-Commerce Store. All Rights Reserved.</span><nav><a href="404.html">Privacy</a><a href="404.html">Terms</a><a href="404.html">Cookies</a></nav></div></div>
 </footer>
 <script>
 (function(){
@@ -403,9 +431,11 @@ section{padding:clamp(56px,7vw,110px) 0}
   });
 
   document.querySelectorAll('[data-wish]').forEach(function(w){w.addEventListener('click',function(){w.classList.toggle('on')})});
+  // function updateCartCount(){var n=parseInt(localStorage.getItem('cartCount')||'0',10);['cartCountDesktop','cartCountMobile','cartCountDrawer'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=n;});}
+  // updateCartCount();
   document.querySelectorAll('[data-cart]').forEach(function(btn){btn.addEventListener('click',function(){
     var t=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i> Added';setTimeout(function(){btn.innerHTML=t},1400);
-    var n=parseInt(localStorage.getItem('cartCount')||'0',10)+1;localStorage.setItem('cartCount',String(n));
+    var n=parseInt(localStorage.getItem('cartCount')||'0',10)+1;localStorage.setItem('cartCount',String(n));updateCartCount();
   })});
 })();
 

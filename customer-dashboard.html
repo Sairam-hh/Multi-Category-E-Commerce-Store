@@ -62,6 +62,11 @@ section{padding:clamp(56px,7vw,110px) 0}
 .logo-text strong{font-family:var(--head);font-size:1.02rem;letter-spacing:.14em;font-weight:700}
 .logo-text em{font-style:normal;font-size:.53rem;letter-spacing:.3em;color:var(--gold)}
 .logo.on-dark{color:var(--ivory)}.logo.on-dark .logo-mark{color:var(--champagne)}.logo.on-dark .logo-text em{color:var(--champagne)}
+.logo-img{height:80px;width:auto;display:block;transition:height .35s var(--ease),transform .4s var(--ease);filter:drop-shadow(0 3px 8px rgba(53,19,31,.45)) drop-shadow(0 0 1px rgba(53,19,31,.3))}
+.site-header.scrolled .logo-img{height:60px}
+.logo:hover .logo-img{transform:translateY(-1px) scale(1.02)}
+.logo.on-dark .logo-img{filter:drop-shadow(0 3px 10px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(201,166,107,.18))}
+.f-brand .logo-img{height:40px}
 .nav{display:flex;gap:34px;margin:0 auto}
 .nav a{position:relative;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--charcoal);padding:6px 0;transition:color .3s}
 .nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--champagne);transition:width .4s var(--ease)}
@@ -206,14 +211,16 @@ tbody tr{transition:background .3s}tbody tr:hover{background:rgba(201,166,107,.1
 </head>
 <body>
 
-<div class="scrim" id="scrim"></div><div class="topbar"><a href="index.html" class="logo on-dark" aria-label="Multi-Category E-Commerce Store home">
-  <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34V14l12 13 12-13v20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/></svg>
-  <span class="logo-text"><strong>MULTI&#8209;CATEGORY</strong><em>E&#8209;COMMERCE STORE</em></span>
-</a><button class="burger" id="burger" style="color:var(--champagne);border-color:rgba(201,166,107,.6)" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button></div><div class="dash"><aside class="side" id="side">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px"><a href="index.html" class="logo on-dark" aria-label="Multi-Category E-Commerce Store home">
-  <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34V14l12 13 12-13v20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/></svg>
-  <span class="logo-text"><strong>MULTI&#8209;CATEGORY</strong><em>E&#8209;COMMERCE STORE</em></span>
-</a><button class="burger" id="closeBtn" style="display:none;color:var(--champagne);border-color:rgba(201,166,107,.6)" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="scrim" id="scrim"></div><div class="topbar">
+  <a href="index.html" class="logo " aria-label="Stackly home">
+  <img class="logo-img" src="./img/stackly-logo-champagne.png" alt="Stackly" width="1058" height="438">
+</a>
+<button class="burger" id="burger" style="color:var(--champagne);border-color:rgba(201,166,107,.6)" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button></div><div class="dash"><aside class="side" id="side">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+    <a href="index.html" class="logo " aria-label="Stackly home">
+  <img class="logo-img" src="./img/stackly-logo-champagne.png" alt="Stackly" width="1058" height="438">
+</a>
+<button class="burger" id="closeBtn" style="display:none;color:var(--champagne);border-color:rgba(201,166,107,.6)" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
   <button class="snavbtn on" data-p="overview"><i class="fa-solid fa-gauge"></i>Overview</button><button class="snavbtn " data-p="orders"><i class="fa-solid fa-box"></i>Orders</button><button class="snavbtn " data-p="wishlist"><i class="fa-solid fa-heart"></i>Wishlist</button><button class="snavbtn " data-p="cart"><i class="fa-solid fa-cart-shopping"></i>Cart</button><button class="snavbtn " data-p="profile"><i class="fa-solid fa-user"></i>Profile</button><button class="snavbtn " data-p="settings"><i class="fa-solid fa-gear"></i>Settings</button>
   <button class="snavbtn" id="logoutBtn" style="margin-top:auto;border-color:rgba(201,166,107,.5)"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</button>
 </aside>
@@ -229,7 +236,7 @@ tbody tr{transition:background .3s}tbody tr:hover{background:rgba(201,166,107,.1
 </section>
 
 <section id="p-orders" class="panel" style="padding:0"><h2>Your Orders</h2>
-  <div class="grid g2" style="margin-top:18px"><div class="kpi"><small>#MC-90412 &middot; 18 Aug 2026</small><h3 style="margin:8px 0">Silk Wrap Midi Dress</h3><span class="pill">Delivered</span><p style="margin-top:12px"><b style="color:var(--burgundy);font-size:1.2rem">&#8377;6,480</b></p><button class="btn btn-ghost">Track Order</button></div><div class="kpi"><small>#MC-90388 &middot; 11 Aug 2026</small><h3 style="margin:8px 0">Studio Wireless Headphones</h3><span class="pill">In Transit</span><p style="margin-top:12px"><b style="color:var(--burgundy);font-size:1.2rem">&#8377;12,999</b></p><button class="btn btn-ghost">Track Order</button></div><div class="kpi"><small>#MC-90311 &middot; 02 Aug 2026</small><h3 style="margin:8px 0">Radiance Serum Ritual Set</h3><span class="pill">Delivered</span><p style="margin-top:12px"><b style="color:var(--burgundy);font-size:1.2rem">&#8377;3,450</b></p><button class="btn btn-ghost">Track Order</button></div><div class="kpi"><small>#MC-90260 &middot; 25 Jul 2026</small><h3 style="margin:8px 0">Ceramic Vase Trio</h3><span class="pill">Returned</span><p style="margin-top:12px"><b style="color:var(--burgundy);font-size:1.2rem">&#8377;2,790</b></p><button class="btn btn-ghost">Track Order</button></div></div>
+  <div class="grid g2" style="margin-top:18px"><div class="kpi"><small>#MC-90412 &middot; 18 Aug 2026</small><h3 style="margin:8px 0">Silk Wrap Midi Dress</h3><span class="pill">Delivered</span><p style="margin-top:12px"><b style="color:var(--burgundy);font-size:1.2rem">&#8377;6,480</b></p><a href="customer-error.html" class="btn btn-ghost">Track Order</a></div><div class="kpi"><small>#MC-90388 &middot; 11 Aug 2026</small><h3 style="margin:8px 0">Studio Wireless Headphones</h3><span class="pill">In Transit</span><p style="margin-top:12px"><b style="color:var(--burgundy);font-size:1.2rem">&#8377;12,999</b></p><a href="customer-error.html" class="btn btn-ghost">Track Order</a></div><div class="kpi"><small>#MC-90311 &middot; 02 Aug 2026</small><h3 style="margin:8px 0">Radiance Serum Ritual Set</h3><span class="pill">Delivered</span><p style="margin-top:12px"><b style="color:var(--burgundy);font-size:1.2rem">&#8377;3,450</b></p><a href="customer-error.html" class="btn btn-ghost">Track Order</a></div><div class="kpi"><small>#MC-90260 &middot; 25 Jul 2026</small><h3 style="margin:8px 0">Ceramic Vase Trio</h3><span class="pill">Returned</span><p style="margin-top:12px"><b style="color:var(--burgundy);font-size:1.2rem">&#8377;2,790</b></p><a href="customer-error.html" class="btn btn-ghost">Track Order</a></div></div>
 </section>
 
 <section id="p-wishlist" class="panel" style="padding:0"><h2>Wishlist</h2>
@@ -255,7 +262,7 @@ tbody tr{transition:background .3s}tbody tr:hover{background:rgba(201,166,107,.1
   <div class="table-scroll" style="margin-top:18px"><table><thead><tr><th>Product</th><th>Price</th><th>Quantity</th></tr></thead><tbody>
   <tr><td>Silk Wrap Midi Dress</td><td>&#8377;6,480</td><td><span class="qty" data-qty><button aria-label="Decrease">&minus;</button><span>1</span><button aria-label="Increase">+</button></span></td></tr><tr><td>Studio Wireless Headphones</td><td>&#8377;12,999</td><td><span class="qty" data-qty><button aria-label="Decrease">&minus;</button><span>1</span><button aria-label="Increase">+</button></span></td></tr><tr><td>Radiance Serum Ritual Set</td><td>&#8377;3,450</td><td><span class="qty" data-qty><button aria-label="Decrease">&minus;</button><span>1</span><button aria-label="Increase">+</button></span></td></tr>
   </tbody></table></div>
-  <button class="btn btn-primary" style="margin-top:20px">Proceed to Checkout</button>
+  <a href="customer-error.html" class="btn btn-primary" style="margin-top:20px">Proceed to Checkout</a>
 </section>
 
 <section id="p-profile" class="panel" style="padding:0"><h2>Profile</h2>
