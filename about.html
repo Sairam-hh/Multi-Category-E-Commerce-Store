@@ -190,6 +190,144 @@ section{padding:clamp(56px,7vw,110px) 0}
 .tl-item b{display:block;font-family:var(--head);font-size:1.3rem;color:var(--champagne);margin-bottom:4px}
 .cart-btn{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--champagne);background:transparent;color:var(--wine);font-size:1rem;cursor:pointer;transition:all .35s var(--ease);flex:0 0 auto;text-decoration:none}.cart-btn:hover{background:var(--wine);color:var(--champagne);transform:translateY(-2px);box-shadow:0 10px 24px -16px rgba(53,19,31,.7)}.cart-count{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:50%;background:var(--burgundy);color:var(--ivory);border:2px solid var(--ivory);font-size:.58rem;line-height:1;font-weight:600}.mobile-cart{display:none}
 @media(max-width:992px){.mobile-cart{display:inline-flex;margin-left:auto;margin-right:10px}.mobile-cart + .burger{margin-left:0}}
+
+/* ===== Timeline - Full Black Background ===== */
+
+.tl {
+    position: relative;
+    padding: 35px 35px 20px 55px;
+    max-width: 64ch;
+
+    background: #111111;
+    color: #ffffff;
+
+    border: 1px solid rgba(201, 166, 107, 0.3);
+
+    overflow: hidden;
+}
+
+/* Timeline vertical line */
+.tl::before {
+    content: "";
+    position: absolute;
+    left: 22px;
+    top: 35px;
+    bottom: 35px;
+    width: 1px;
+    background: rgba(201, 166, 107, 0.5);
+}
+
+/* Each milestone */
+.tl-item {
+    position: relative;
+    padding: 18px 10px 22px 0;
+    margin-bottom: 8px;
+
+    background: transparent;
+    border: none;
+
+    transition:
+        color 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* Timeline dot */
+.tl-item::before {
+    content: "";
+    position: absolute;
+
+    left: -39px;
+    top: 25px;
+
+    width: 12px;
+    height: 12px;
+
+    background: #111111;
+    border: 2px solid var(--champagne);
+    border-radius: 50%;
+
+    transition:
+        background 0.4s ease,
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Normal text */
+
+.tl-item b {
+    display: block;
+
+    color: var(--champagne);
+    font-family: var(--head);
+    font-size: 1.2rem;
+    letter-spacing: .08em;
+
+    margin-bottom: 5px;
+
+    transition: color 0.4s ease;
+}
+
+.tl-item h3 {
+    color: #ffffff;
+    margin-bottom: 7px;
+
+    transition: color 0.4s ease;
+}
+
+.tl-item p {
+    color: #d5d5d5;
+    margin-bottom: 0;
+
+    transition: color 0.4s ease;
+}
+
+
+/* ===== Hover ===== */
+
+.tl-item:hover {
+    transform: translateX(8px);
+}
+
+.tl-item:hover b,
+.tl-item:hover h3,
+.tl-item:hover p {
+    color: var(--champagne);
+}
+
+/* Dot hover */
+
+.tl-item:hover::before {
+    background: var(--champagne);
+    transform: scale(1.35);
+
+    box-shadow:
+        0 0 0 6px rgba(201, 166, 107, 0.15),
+        0 0 15px rgba(201, 166, 107, 0.6);
+}
+
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    .tl {
+        padding: 25px 20px 15px 45px;
+    }
+
+    .tl::before {
+        left: 16px;
+    }
+
+    .tl-item::before {
+        left: -36px;
+        width: 10px;
+        height: 10px;
+    }
+
+    .tl-item:hover {
+        transform: translateX(4px);
+    }
+}
 </style>
 </head>
 <body>
@@ -242,7 +380,7 @@ section{padding:clamp(56px,7vw,110px) 0}
 
 <section><div class="wrap">
   <span class="eyebrow rv">Our Journey</span><h2 class="rv">Milestones Along the Way</h2>
-  <div class="tl rv" style="margin-top:36px;max-width:64ch">
+  <div class="tl rv  " style="margin-top:36px;max-width:64ch">
     <div class="tl-item"><b>2026</b><h3>The Idea Takes Shape</h3><p class="lede">Launched with a single fashion edit and a promise of verified sellers only.</p></div>
     <div class="tl-item"><b>2026</b><h3>Multi-Category Expansion</h3><p class="lede">Added electronics, beauty and home living, crossing 120 verified brands.</p></div>
     <div class="tl-item"><b>2026</b><h3>50,000 Products, One Checkout</h3><p class="lede">Reached 25,000 customers with same-day dispatch across 40+ cities.</p></div>
